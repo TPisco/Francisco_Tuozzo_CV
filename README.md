@@ -75,4 +75,4 @@ scripts/               make-preview.ps1, which cuts the project clips
 
 ## Deploying
 
-Vercel builds the site from this repository. `https://francisco-tuozzo.com` (no www) is the primary domain, and `www` should redirect to it. The address is set once, as `siteUrl` in `src/data/portfolio.ts`, and used by the metadata, the sitemap and robots.txt.
+Vercel builds the site from this repository. `https://francisco-tuozzo.com` (no www) is the primary domain, and `www` redirects to it permanently (`next.config.mjs`). The address is set once, as `siteUrl` in `src/data/portfolio.ts`, and used by the metadata, the sitemap and robots.txt. The link preview picture is drawn at build time by `src/app/opengraph-image.tsx`.

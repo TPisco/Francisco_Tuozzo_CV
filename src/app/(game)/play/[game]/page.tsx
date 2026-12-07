@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ game: str
   const game = getGameBySlug((await params).game);
   if (!game) return {};
   const copy = en.games[game.id];
-  return pageMetadata(getGamePath(game), copy.tagline, copy.title);
+  return pageMetadata(getGamePath(game), `${copy.tagline} ${copy.description}`, copy.title);
 }
 
 /** A game, full screen: no navbar or footer (this route sits outside app/(site)); its menu leads back. */

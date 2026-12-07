@@ -14,6 +14,18 @@ export const siteOpenGraph = {
 } as const;
 
 /**
+ * The link preview picture, drawn at build time by app/opengraph-image.tsx.
+ * Named in every page's metadata: a page's own openGraph replaces the
+ * layout's, picture included, so nothing inherits it.
+ */
+export const previewImage = {
+  url: "/opengraph-image",
+  width: 1200,
+  height: 630,
+  alt: `${profile.name}, software developer. Computer science student in Quebec.`,
+};
+
+/**
  * A page's own address for search engines (canonical) and link previews
  * (og:url), resolved against the site's address set in the root layout.
  * Without it every page inherits the home page's and claims to be the home
@@ -26,7 +38,7 @@ export function pageMetadata(path: string, description: string, title?: string):
     ...(title ? { title } : {}),
     description,
     alternates: { canonical: path },
-    openGraph: { ...siteOpenGraph, url: path, title: fullTitle, description },
-    twitter: { card: "summary_large_image", title: fullTitle, description },
+    openGraph: { ...siteOpenGraph, url: path, title: fullTitle, description, images: [previewImage] },
+    twitter: { card: "summary_large_image", title: fullTitle, description, images: [previewImage] },
   };
 }

@@ -42,6 +42,19 @@ const nextConfig = {
   // The browser tests build into their own folder so they can run while
   // `bun run dev` is using .next (see playwright.config.ts).
   distDir: process.env.NEXT_DIST_DIR || ".next",
+  // One address for the whole site: www redirects to the bare domain, path and query kept, so
+  // search engines see one site instead of two copies. Vercel's domain settings can do the same;
+  // here it can't be undone by a dashboard change. Keep in step with siteUrl in src/data/portfolio.ts.
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.francisco-tuozzo.com" }],
+        destination: "https://francisco-tuozzo.com/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

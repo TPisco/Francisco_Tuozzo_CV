@@ -6,6 +6,7 @@ import { introScript } from "@/components/intro";
 import { LanguageProvider } from "@/i18n/provider";
 import { profile, siteUrl } from "@/data/portfolio";
 import { Analytics } from '@vercel/analytics/next';
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 // One grotesk for everything; one serif, only for the italic accent word in a headline.
 const albertSans = Albert_Sans({
@@ -80,6 +81,7 @@ export default function RootLayout({
         {/* The site's chrome (navbar, footer) lives in app/(site)/layout.tsx, so games can take the whole screen. */}
         <LanguageProvider>{children}</LanguageProvider>
          <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

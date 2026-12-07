@@ -6,11 +6,9 @@ import { Events } from "@/components/sections/events";
 import { Experience } from "@/components/sections/experience";
 import { Skills } from "@/components/sections/skills";
 import { en } from "@/i18n/en";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: en.about.paragraphs[0],
-};
+export const metadata: Metadata = pageMetadata("/info", en.about.paragraphs[0], "About");
 
 /**
  * Info: one card per section, laid out here so the whole bento reads in one

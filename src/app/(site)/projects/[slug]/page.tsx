@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProjectDetailContent } from "@/components/projects/project-detail-content";
-import { getProjectBySlug, projectSlugs } from "@/lib/projects";
+import { pageMetadata } from "@/lib/page-metadata";
+import { getProjectBySlug, getProjectPath, projectSlugs } from "@/lib/projects";
 import { en } from "@/i18n/en";
 
 type PageProps = {
@@ -22,10 +23,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const item = en.projects.items[project.id];
 
-  return {
-    title: project.name,
-    description: item.detail.overview,
-  };
+  return pageMetadata(getProjectPath(project.id), item.detail.overview, project.name);
 }
 
 export default async function ProjectDetailPage({ params }: PageProps) {

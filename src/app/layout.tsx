@@ -5,6 +5,7 @@ import "./globals.css";
 import { introScript } from "@/components/intro";
 import { LanguageProvider } from "@/i18n/provider";
 import { profile, siteUrl } from "@/data/portfolio";
+import { siteDescription, siteOpenGraph, siteTitle } from "@/lib/page-metadata";
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
@@ -22,16 +23,13 @@ const gloock = Gloock({
   display: "swap",
 });
 
-const description =
-  "Francisco Tuozzo — a trilingual computer science student and software developer in Quebec. I build offline-first desktop tools, ASP.NET Core MVC web apps, Angular front-ends, and games in Godot.";
-
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${profile.name} — Software developer`,
+    default: siteTitle,
     template: `%s — ${profile.name}`,
   },
-  description,
+  description: siteDescription,
   keywords: [
     "student developer portfolio",
     "junior software developer",
@@ -45,18 +43,12 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: profile.name }],
   creator: profile.name,
-  openGraph: {
-    type: "website",
-    locale: "en_CA",
-    url: siteUrl,
-    title: `${profile.name} — Software developer`,
-    description,
-    siteName: `${profile.name} Portfolio`,
-  },
+  // No url here: each page sets its own address (see pageMetadata), so none inherits the home page's.
+  openGraph: { ...siteOpenGraph, title: siteTitle, description: siteDescription },
   twitter: {
     card: "summary_large_image",
-    title: `${profile.name} — Software developer`,
-    description,
+    title: siteTitle,
+    description: siteDescription,
   },
   robots: {
     index: true,

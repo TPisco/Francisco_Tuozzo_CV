@@ -1,7 +1,11 @@
+import type { Metadata } from "next";
 import { Hero } from "@/components/sections/hero";
 import { Work } from "@/components/sections/work";
 import { profile, siteUrl } from "@/data/portfolio";
 import { en } from "@/i18n/en";
+import { pageMetadata, siteDescription } from "@/lib/page-metadata";
+
+export const metadata: Metadata = pageMetadata("/", siteDescription);
 
 const personJsonLd = {
   "@context": "https://schema.org",

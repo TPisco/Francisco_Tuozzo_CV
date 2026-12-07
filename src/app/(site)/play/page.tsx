@@ -3,11 +3,9 @@ import { GameCard } from "@/components/play/game-card";
 import { PlayIntro } from "@/components/play/play-intro";
 import { games } from "@/data/games";
 import { en } from "@/i18n/en";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: "Play",
-  description: en.play.lead,
-};
+export const metadata: Metadata = pageMetadata("/play", en.play.lead, "Play");
 
 /** Play: one card per game, newest first. Each card's button opens the game full screen. */
 export default function PlayPage() {

@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { GameLoader } from "@/components/play/game-loader";
-import { games, getGameBySlug } from "@/data/games";
+import { games, getGameBySlug, getGamePath } from "@/data/games";
 import { en } from "@/i18n/en";
+import { pageMetadata } from "@/lib/page-metadata";
 
 export const dynamicParams = false;
 
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ game: str
   const game = getGameBySlug((await params).game);
   if (!game) return {};
   const copy = en.games[game.id];
-  return { title: copy.title, description: copy.tagline };
+  return pageMetadata(getGamePath(game), copy.tagline, copy.title);
 }
 
 /** A game, full screen: no navbar or footer (this route sits outside app/(site)); its menu leads back. */

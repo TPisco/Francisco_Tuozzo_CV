@@ -5,7 +5,7 @@ import "./globals.css";
 import { introScript } from "@/components/intro";
 import { LanguageProvider } from "@/i18n/provider";
 import { profile, siteUrl } from "@/data/portfolio";
-import { siteDescription, siteOpenGraph, siteTitle } from "@/lib/page-metadata";
+import { previewImage, siteDescription, siteOpenGraph, siteTitle } from "@/lib/page-metadata";
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
@@ -44,11 +44,12 @@ export const metadata: Metadata = {
   authors: [{ name: profile.name }],
   creator: profile.name,
   // No url here: each page sets its own address (see pageMetadata), so none inherits the home page's.
-  openGraph: { ...siteOpenGraph, title: siteTitle, description: siteDescription },
+  openGraph: { ...siteOpenGraph, title: siteTitle, description: siteDescription, images: [previewImage] },
   twitter: {
     card: "summary_large_image",
     title: siteTitle,
     description: siteDescription,
+    images: [previewImage],
   },
   robots: {
     index: true,

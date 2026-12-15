@@ -108,28 +108,125 @@ export const en: Dictionary = {
       openLive: "See it live",
     },
     items: {
-      scentory: {
-        tagline: "Offline-first desktop dashboard for small businesses",
-        why: "Small shops usually stitch this together across spreadsheets and disconnected tools. I wanted one fast, local app the owner actually controls, with their own custom fields and an archive so nothing gets lost.",
+      momentum: {
+        tagline: "A social fitness app where every point follows public rules",
+        why: "Fitness apps tend to reward whoever logs the most. Momentum scores effort with formulas anyone can read, computes them in the database so the app can't fake a score, and keeps students' data private by default.",
         detail: {
           overview:
-            "A native Windows dashboard that gives small business owners one reliable place to track sales, spending, inventory, and clients — entirely offline.",
+            "Momentum is a social fitness app, built first for Université de Sherbrooke students: log a run, a swim or a gym session, earn points from published rules, and climb the leaderboards with your team in an automatic monthly season. It's a Flutter app for Android and the web, on a Supabase backend, in French first and English second.",
           description:
-            "Insight Dashboard started from a simple observation: many small shops run their back office across spreadsheets, paper notes, and tools that do not talk to each other. I built a desktop app that keeps everything in one SQLite database on the owner's machine, so the business keeps working even without internet.\n\nThe app covers the full operational loop — recording sales and purchases, tracking expenses (including recurring ones), managing clients and suppliers, handling credits, and monitoring inventory. A summary dashboard surfaces the numbers that matter day to day. Custom fields let each business adapt the tool to how they actually work, and an archive system makes sure historical records stay accessible instead of disappearing when something is retired.",
+            "Every activity goes through the same scoring rules, written as PostgreSQL functions and explained in the app. Teams have 3 to 8 members, and a smaller team is averaged as if it had 3, so it isn't punished for its size. Momentum+ adds detailed personal records and a richer season recap, but never extra points, so nobody can buy first place.\n\nPrivacy was a requirement from day one. Every table has row-level security, profiles are private by default, and the Quebec Law 25 tools are built in: export all your data, delete your account. Momentum+ has its prices set, but payment isn't built yet; the app says paid subscriptions are coming soon. The live site runs an older build; the video shows the current one.",
           features: [
-            "Unified back-office hub for sales, purchases, expenses, and inventory",
-            "Offline-first SQLite storage with a local data layer",
-            "Dashboard analytics for sales, purchases, and spending trends",
-            "Custom fields tailored to each business workflow",
-            "Recurring expenses, credits, and supplier/client management",
-            "Archive system to preserve historical records",
-            "Lightweight native packaging with Tauri",
+            "Log an activity with a photo and effort details; the points and any personal record appear at once",
+            "Teams of 3 to 8 and an automatic monthly season, with leaderboards and a Hall of Fame",
+            "Scoring rules published in the app and computed in PostgreSQL",
+            "Challenges and events that members run themselves",
+            "Row-level security on every table",
+            "Quebec Law 25: data export, account deletion, private by default",
+            "143 test files: Flutter, pgTAP database tests and Edge Functions",
           ],
           role: [
-            "Designed the database schema and offline persistence layer",
-            "Built the React + TypeScript UI and dashboard views",
-            "Implemented business modules end to end (sales, inventory, credits, etc.)",
-            "Packaged and structured the app as a maintainable Tauri desktop product",
+            "Built it solo: 240 commits across the Flutter app and the Supabase backend",
+            "Wrote the product requirements, the scoring specification with worked examples, and the data model",
+            "Built scoring, seasons and leaderboards in PostgreSQL, behind row-level security",
+            "Built the privacy features and the tests that check them, down to account deletion",
+          ],
+        },
+      },
+      scentory: {
+        tagline: "An offline back office for small businesses, sold as a desktop app",
+        why: "Small shops run their back office across spreadsheets, paper and tools that don't talk to each other. Scentory Desk keeps it all in one file on the owner's computer: it works without internet, and the owner keeps their data.",
+        detail: {
+          overview:
+            "Scentory Desk is a desktop app that runs a small business's back office on its own computer. A Shop pack covers products, stock, sales, purchases, expenses and reports; a Web services pack covers offers, leads, contracts and invoices. Version 1.1 is sold as a Windows download, in English, French and Spanish.",
+          description:
+            "It started as a dashboard for a perfume decant shop, which is why products have variants such as 5 ml and 10 ml. The data model stayed generic, so the same app fits a candle maker, a coffee roaster or a web studio: custom fields of 16 types on products, clients, sales and more, an archive that can restore anything, recurring expenses, and credit accounts tracked by hand.\n\nEverything lives in one SQLite file. Money is stored in whole cents, the dashboard compares any period with the one before, and any period exports to Excel. The Web services pack makes contract and invoice PDFs itself, even without Word, and can read Interac e-Transfer notices from the inbox to suggest the matching invoice; nothing is marked paid until the owner confirms. The app only goes online to send or read e-mail.",
+          features: [
+            "Shop pack: products with variants, stock, sales, purchases, expenses and reports",
+            "Web services pack: offers, leads, contracts and invoices, with PDFs made by the app itself",
+            "Interac e-Transfer notices matched to open invoices, confirmed by the owner before anything is marked paid",
+            "A dashboard that compares any period with the one before, with Excel export",
+            "Custom fields of 16 types, archive and restore, recurring expenses and credit accounts",
+            "Works offline in one SQLite file, with backup and restore",
+            "English, French and Spanish, and each client's own branding",
+          ],
+          role: [
+            "Built it solo: 156 commits, from the first dashboard to version 1.1",
+            "Designed the SQLite schema, the migrations and the offline data layer",
+            "Built the React and TypeScript interface, and the Rust side in Tauri, including reading e-mail",
+            "Wrote 89 test files on money, stock, recurrence, invoices and the Interac matching",
+          ],
+        },
+      },
+      landerprint: {
+        tagline: "Lunar landing sites, checked against the spacecraft that has to work there",
+        why: "A site that looks good on a map can still fail a real lander: its panel may never face the Sun, or its antenna may never reach Earth. LANDERPRINT puts site, date, heading and hardware in one view, and explains every pass, fail or unknown instead of hiding them in one score.",
+        detail: {
+          overview:
+            "An interactive explorer built by a team for the NASA Space Apps Challenge 2026, on the Lunar Landing Site Navigator challenge. Pick one of seven points near the lunar south pole, a week in October 2027 and a solar-array setup, then rotate the lander and watch power, battery, Earth pointing and the rover ramp change. It won the Montreal local event out of 44 teams and is waiting for global judging.",
+          description:
+            "The terrain is NASA's 5 m elevation model of the south pole, extended with coarser lunar terrain out to 300 km for the horizons. Sun and Earth directions come from NAIF SPICE and are cross-checked against JPL Horizons: 2,352 site-hours, all within 0.01°. A Python pipeline turns the data into versioned files with hashes, and the browser checks those hashes before it uses anything.\n\nI built two of the engines. The communications engine checks whether Earth clears the terrain skyline at antenna height and falls within the beam the gimbal can reach. The terrain engine converts lunar coordinates to the map grid, samples NASA's slope data and screens the ground along the rover's ramp. Where terrain data is missing, the result stays unknown rather than turning into a pass.\n\nIt's an educational research prototype, not a flight planning tool, and it isn't endorsed by NASA. The seven points are exploratory, and the hardware is hypothetical.",
+          features: [
+            "Seven exploratory points near the lunar south pole and two week-long windows in October 2027, hour by hour",
+            "Four solar-array setups with the same 2.0 m² of cells, from fixed panels to an ideal tracker",
+            "Rotate the lander to see power, battery reserve, Earth pointing and the ramp check change together",
+            "A 2D horizon view and an interactive 3D terrain scene with a timeline",
+            "NASA terrain and SPICE geometry, cross-checked against JPL Horizons",
+            "A reason for every pass, fail or unknown, with the data's limits stated",
+          ],
+          role: [
+            "Built the communications engine: Earth above the skyline at antenna height and within the gimbal's reach",
+            "Built the terrain engine: map projection, slope sampling and the ramp screen on NASA's 5 m terrain",
+            "Wrote the tests for both engines, including missing terrain carried through as unknown",
+            "Team project; the whole team is credited on the live site",
+          ],
+        },
+      },
+      fto: {
+        tagline: "My web studio for local businesses, and the tool that finds its clients",
+        why: "Plenty of local shops still have no website, or one that's hard to use on a phone. Instead of cold calling, I show each owner a free preview of their own new site, built from their public information, before I pitch anything.",
+        detail: {
+          overview:
+            "FTO Distribution is my web studio in Quebec. Its site, in French and English, explains the free preview, the steps, what's included and the packages, with a fictional example business to try. Behind it, FTO Aperçus is a Node.js tool I built to find local businesses, score their current site and build each one a one-page preview.",
+          description:
+            "FTO Aperçus works as a pipeline. It imports a list of businesses or finds new ones, then Playwright opens each current site and scores it on 10 problems, such as a layout that breaks on a phone, no HTTPS, a load time over 4 seconds or no clear button to call or book. For the best leads, it builds a preview from the business's public information and takes screenshots and a before/after image.\n\nThe rules are part of the code. Previews are hidden from search engines and come down after 30 days unless the owner is talking to me. Every message is a draft I approve, and each one follows Canada's anti-spam law (CASL): who's writing, a mailing address and a way to opt out. The demo uses only the fictional example, never a real business.",
+          features: [
+            "A French and English site with the offer, the steps, the packages and a contact section",
+            "A fictional example business, with a Call / Directions bar on phones",
+            "Scores a current site on 10 problems with Playwright",
+            "Builds each preview from public facts, with a before/after image",
+            "Previews hidden from search engines and removed after 30 days",
+            "Every message approved by hand and compliant with CASL",
+            "A privacy page and a consent banner",
+          ],
+          role: [
+            "Started the studio, then built its site and FTO Aperçus solo (17 commits)",
+            "Designed the 10 site checks and the preview template",
+            "Wrote the CASL rules and the 30-day expiry into the code",
+          ],
+        },
+      },
+      localchat: {
+        tagline: "A private ChatGPT-style app that runs entirely on my PC",
+        why: "Chats, code and files never leave the computer. I wanted to see how far local models on a 12 GB graphics card can go for everyday chat and real coding, with the same guardrails I'd expect from a cloud tool.",
+        detail: {
+          overview:
+            "Local Chat is a chat app for local AI models, inspired by a dev_with_kev reel. A small Python server starts and stops llama.cpp, streams replies to a plain HTML and JavaScript page, and saves chats in SQLite. Beyond chat, it has a Code section with a real editor, a Work mode for tasks of several steps, and an Activity tab.",
+          description:
+            "Chat streams replies with their speed underneath, and can think first, search the web with sources, read dropped files and take voice typing through a local Whisper model. The model menu lists every model on the PC, grouped by how well it fits the hardware, with its measured speed.\n\nIn Code, you open a project folder and get its files, the Monaco editor and an AI panel. The AI never writes a file straight away: each change opens a review card in red and green, and only Accept saves it. Every save keeps a backup you can restore, and commands run only when you click Run. The folder is a wall: the server refuses any path that leads outside it, and tests try to break out. The server listens only on this computer and uses nothing beyond Python's standard library.",
+          features: [
+            "Streaming chat with Think and Web modes, file uploads and local voice typing",
+            "Code: a project folder, the Monaco editor and an AI panel whose changes wait for review",
+            "Red and green review cards, a backup of every save, and commands that run only on click",
+            "Work: tasks of several steps inside one folder, with every command waiting for an OK",
+            "Activity: what each AI program is doing with the graphics card and the memory",
+            "Runs llama.cpp itself, and also works with Ollama and LM Studio",
+            "A Python server with no dependencies: nothing to install with pip or npm",
+          ],
+          role: [
+            "Built it solo: the Python server, the web page and the tests (15 commits)",
+            "Designed the folder wall and wrote the tests that try to escape it",
+            "Built the Activity tab on Windows' own counters, since NVIDIA's tool shows no per-program memory on Windows",
           ],
         },
       },
@@ -373,6 +470,20 @@ export const en: Dictionary = {
     viewProject: "See the project",
     projectPage: "Public project page",
     items: {
+      spaceApps2026: {
+        name: "NASA Space Apps Challenge 2026",
+        org: "Montreal local event",
+        period: "Hackathon",
+        result: "Winner out of 44 teams at the Montreal local event",
+        highlights: [
+          "Lunar Landing Site Navigator challenge",
+          "Team project",
+          "NASA terrain and SPICE data",
+          "Global judging pending",
+        ],
+        badge: "Winner · Space Apps Montreal",
+        badgeAria: "Won the NASA Space Apps Challenge 2026 Montreal local event, out of 44 teams. Go to the event.",
+      },
       qollabIonq: {
         name: "Qollab × IonQ Global Quantum Hackathon",
         org: "Université de Sherbrooke node, online",

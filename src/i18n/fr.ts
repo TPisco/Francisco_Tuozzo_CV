@@ -108,28 +108,125 @@ export const fr: Dictionary = {
       openLive: "Le voir en ligne",
     },
     items: {
-      scentory: {
-        tagline: "Tableau de bord de bureau hors ligne pour petites entreprises",
-        why: "Les petits commerces jonglent souvent avec des feuilles de calcul et des outils déconnectés. Je voulais une seule application locale et rapide que le propriétaire contrôle vraiment, avec ses propres champs personnalisés et un archivage pour que rien ne se perde.",
+      momentum: {
+        tagline: "Une appli sociale d'entraînement où chaque point suit des règles publiques",
+        why: "Les applis d'entraînement récompensent souvent celui qui enregistre le plus. Momentum note l'effort avec des formules que tout le monde peut lire, les calcule dans la base de données pour que l'appli ne puisse pas truquer un score, et garde les données des étudiants privées par défaut.",
         detail: {
           overview:
-            "Un tableau de bord Windows natif qui donne aux petites entreprises un seul endroit fiable pour suivre ventes, dépenses, inventaire et clients — entièrement hors ligne.",
+            "Momentum est une application sociale d'entraînement, pensée d'abord pour les étudiants de l'Université de Sherbrooke : on enregistre une course, une séance de natation ou de gym, on gagne des points selon des règles publiées, et on grimpe les classements avec son équipe dans une saison mensuelle automatique. C'est une application Flutter pour Android et le web, avec Supabase côté serveur, en français d'abord et en anglais ensuite.",
           description:
-            "Insight Dashboard est parti d'un constat simple : beaucoup de petits commerces gèrent leur administration avec des feuilles de calcul, des notes papier et des outils qui ne communiquent pas entre eux. J'ai construit une application de bureau qui centralise tout dans une base SQLite sur la machine du propriétaire, pour que l'entreprise continue de fonctionner même sans Internet.\n\nL'application couvre toute la boucle opérationnelle — enregistrer ventes et achats, suivre les dépenses (y compris récurrentes), gérer clients et fournisseurs, traiter les crédits et surveiller l'inventaire. Un tableau de bord résume les chiffres importants au quotidien. Les champs personnalisés permettent d'adapter l'outil au fonctionnement réel de chaque entreprise, et un système d'archivage préserve l'historique au lieu de le faire disparaître.",
+            "Chaque activité passe par les mêmes règles de pointage, écrites en fonctions PostgreSQL et expliquées dans l'application. Les équipes comptent de 3 à 8 membres, et la moyenne d'une équipe plus petite est calculée comme si elle en avait 3, pour ne pas la pénaliser. Momentum+ ajoute les records personnels en détail et un bilan de saison plus riche, sans jamais donner de points de plus : personne ne peut acheter la première place.\n\nLa vie privée était une exigence dès le départ. Chaque table est protégée par la sécurité au niveau des lignes, les profils sont privés par défaut, et les outils de la Loi 25 du Québec sont intégrés : exporter toutes ses données, supprimer son compte. Les prix de Momentum+ sont fixés, mais le paiement n'est pas encore construit ; l'application indique que les abonnements payants arrivent bientôt. Le site en ligne roule une version plus ancienne ; la vidéo montre la version actuelle.",
           features: [
-            "Hub administratif unifié pour ventes, achats, dépenses et inventaire",
-            "Stockage SQLite hors ligne avec couche de données locale",
-            "Analytiques de tableau de bord pour ventes, achats et tendances de dépenses",
-            "Champs personnalisés adaptés au flux de travail de chaque entreprise",
-            "Dépenses récurrentes, crédits et gestion clients/fournisseurs",
-            "Système d'archivage pour conserver les dossiers historiques",
-            "Empaquetage natif léger avec Tauri",
+            "Enregistrer une activité avec une photo et les détails de l'effort ; les points et tout record personnel s'affichent aussitôt",
+            "Équipes de 3 à 8 et saison mensuelle automatique, avec classements et Temple de la renommée",
+            "Règles de pointage publiées dans l'application et calculées dans PostgreSQL",
+            "Défis et événements que les membres organisent eux-mêmes",
+            "Sécurité au niveau des lignes sur chaque table",
+            "Loi 25 du Québec : export des données, suppression du compte, privé par défaut",
+            "143 fichiers de tests : Flutter, base de données avec pgTAP et Edge Functions",
           ],
           role: [
-            "Conçu le schéma de base de données et la couche de persistance hors ligne",
-            "Développé l'interface React + TypeScript et les vues du tableau de bord",
-            "Implémenté les modules métier de bout en bout (ventes, inventaire, crédits, etc.)",
-            "Structuré et empaqueté l'application comme un produit de bureau Tauri maintenable",
+            "Développé seul : 240 commits entre l'application Flutter et Supabase",
+            "Rédigé les exigences du produit, la spécification du pointage avec exemples chiffrés, et le modèle de données",
+            "Construit le pointage, les saisons et les classements dans PostgreSQL, derrière la sécurité au niveau des lignes",
+            "Construit les fonctions de vie privée et les tests qui les vérifient, jusqu'à la suppression du compte",
+          ],
+        },
+      },
+      scentory: {
+        tagline: "Un logiciel de gestion hors ligne pour petites entreprises, vendu comme application de bureau",
+        why: "Les petits commerces gèrent leur administration entre feuilles de calcul, papier et outils qui ne se parlent pas. Scentory Desk garde tout dans un seul fichier sur l'ordinateur du propriétaire : ça fonctionne sans Internet, et le propriétaire garde ses données.",
+        detail: {
+          overview:
+            "Scentory Desk est une application de bureau qui gère l'administration d'une petite entreprise sur son propre ordinateur. Le module Boutique couvre les produits, le stock, les ventes, les achats, les dépenses et les rapports ; le module Services web couvre les forfaits, les prospects, les contrats et les factures. La version 1.1 est vendue en téléchargement pour Windows, en anglais, en français et en espagnol.",
+          description:
+            "Le projet est né pour une boutique de décants de parfum, d'où les variantes de produits comme 5 ml et 10 ml. Le modèle de données est resté générique, donc la même application convient à une chandellerie, un torréfacteur ou un studio web : des champs personnalisés de 16 types sur les produits, les clients, les ventes et plus, une archive qui peut tout restaurer, des dépenses récurrentes et des comptes de crédit suivis à la main.\n\nTout vit dans un seul fichier SQLite. Les montants sont stockés en cents entiers, le tableau de bord compare n'importe quelle période avec la précédente, et chaque période s'exporte vers Excel. Le module Services web produit lui-même les PDF de contrats et de factures, même sans Word, et peut lire les avis de virement Interac dans la boîte courriel pour proposer la facture correspondante ; rien n'est marqué payé sans la confirmation du propriétaire. L'application ne se connecte à Internet que pour envoyer ou lire des courriels.",
+          features: [
+            "Module Boutique : produits avec variantes, stock, ventes, achats, dépenses et rapports",
+            "Module Services web : forfaits, prospects, contrats et factures, avec des PDF produits par l'application",
+            "Avis de virement Interac associés aux factures ouvertes, confirmés par le propriétaire avant d'être marqués payés",
+            "Un tableau de bord qui compare chaque période avec la précédente, avec export Excel",
+            "Champs personnalisés de 16 types, archive et restauration, dépenses récurrentes et comptes de crédit",
+            "Fonctionne hors ligne dans un seul fichier SQLite, avec sauvegarde et restauration",
+            "Anglais, français et espagnol, et l'image de marque de chaque client",
+          ],
+          role: [
+            "Développé seul : 156 commits, du premier tableau de bord à la version 1.1",
+            "Conçu le schéma SQLite, les migrations et la couche de données hors ligne",
+            "Construit l'interface React et TypeScript, et le côté Rust dans Tauri, dont la lecture des courriels",
+            "Écrit 89 fichiers de tests sur l'argent, le stock, la récurrence, les factures et l'association des virements Interac",
+          ],
+        },
+      },
+      landerprint: {
+        tagline: "Des sites d'alunissage vérifiés selon l'engin qui devra y fonctionner",
+        why: "Un site qui semble bon sur une carte peut quand même échouer pour un vrai atterrisseur : son panneau ne fait peut-être jamais face au Soleil, ou son antenne n'atteint jamais la Terre. LANDERPRINT réunit le site, la date, l'orientation et le matériel dans une seule vue, et explique chaque réussite, échec ou inconnu au lieu de les cacher dans un seul score.",
+        detail: {
+          overview:
+            "Un explorateur interactif réalisé en équipe pour le NASA Space Apps Challenge 2026, sur le défi Lunar Landing Site Navigator. On choisit un des sept points près du pôle Sud lunaire, une semaine d'octobre 2027 et une configuration de panneaux solaires, puis on fait pivoter l'atterrisseur pour voir changer l'énergie, la batterie, le pointage vers la Terre et la rampe du rover. Le projet a gagné l'événement local de Montréal parmi 44 équipes et attend le jugement mondial.",
+          description:
+            "Le terrain est le modèle d'élévation à 5 m du pôle Sud de la NASA, prolongé par un terrain lunaire plus grossier jusqu'à 300 km pour les horizons. Les directions du Soleil et de la Terre viennent de NAIF SPICE et sont vérifiées avec JPL Horizons : 2 352 heures-sites, toutes à moins de 0,01°. Un pipeline Python transforme les données en fichiers versionnés avec empreintes, et le navigateur vérifie ces empreintes avant de s'en servir.\n\nJ'ai construit deux des moteurs. Le moteur de communications vérifie si la Terre dépasse la ligne d'horizon du terrain à la hauteur de l'antenne et tombe dans le faisceau que la monture peut atteindre. Le moteur de terrain convertit les coordonnées lunaires vers la grille de la carte, lit les pentes de la NASA et examine le sol le long de la rampe du rover. Quand des données de terrain manquent, le résultat reste inconnu au lieu de devenir une réussite.\n\nC'est un prototype de recherche éducatif, pas un outil de planification de vol, et il n'est pas approuvé par la NASA. Les sept points sont exploratoires et le matériel est hypothétique.",
+          features: [
+            "Sept points exploratoires près du pôle Sud lunaire et deux fenêtres d'une semaine en octobre 2027, heure par heure",
+            "Quatre configurations de panneaux avec les mêmes 2,0 m² de cellules, des panneaux fixes jusqu'au suiveur idéal",
+            "Faire pivoter l'atterrisseur pour voir changer ensemble l'énergie, la réserve de batterie, le pointage vers la Terre et la rampe",
+            "Une vue d'horizon 2D et une scène de terrain 3D interactive avec ligne du temps",
+            "Terrain de la NASA et géométrie SPICE, vérifiés avec JPL Horizons",
+            "Une raison pour chaque réussite, échec ou inconnu, avec les limites des données",
+          ],
+          role: [
+            "Construit le moteur de communications : la Terre au-dessus de l'horizon à la hauteur de l'antenne et à la portée de la monture",
+            "Construit le moteur de terrain : projection cartographique, lecture des pentes et examen de la rampe sur le terrain à 5 m de la NASA",
+            "Écrit les tests des deux moteurs, y compris un terrain manquant qui reste inconnu",
+            "Projet d'équipe ; toute l'équipe est créditée sur le site en ligne",
+          ],
+        },
+      },
+      fto: {
+        tagline: "Mon studio web pour commerces locaux, et l'outil qui lui trouve des clients",
+        why: "Beaucoup de commerces locaux n'ont toujours pas de site web, ou un site difficile à utiliser sur cellulaire. Au lieu de faire du démarchage téléphonique, je montre à chaque propriétaire un aperçu gratuit de son propre nouveau site, construit à partir de ses informations publiques, avant de proposer quoi que ce soit.",
+        detail: {
+          overview:
+            "FTO Distribution est mon studio web au Québec. Son site, en français et en anglais, explique l'aperçu gratuit, les étapes, ce qui est inclus et les forfaits, avec un commerce fictif à essayer. Derrière, FTO Aperçus est un outil Node.js que j'ai construit pour trouver des commerces locaux, évaluer leur site actuel et bâtir à chacun un aperçu d'une page.",
+          description:
+            "FTO Aperçus fonctionne comme un pipeline. Il importe une liste de commerces ou en trouve de nouveaux, puis Playwright ouvre chaque site actuel et le note sur 10 problèmes, comme une mise en page qui se brise sur cellulaire, l'absence de HTTPS, un chargement de plus de 4 secondes ou aucun bouton clair pour appeler ou réserver. Pour les meilleurs prospects, il bâtit un aperçu à partir des informations publiques du commerce et prend des captures d'écran et une image avant/après.\n\nLes règles font partie du code. Les aperçus sont cachés des moteurs de recherche et retirés après 30 jours, sauf si le propriétaire est en discussion avec moi. Chaque message est un brouillon que j'approuve, et chacun respecte la loi canadienne anti-pourriel (LCAP) : qui écrit, une adresse postale et un moyen de se désabonner. La démo n'utilise que l'exemple fictif, jamais un vrai commerce.",
+          features: [
+            "Un site en français et en anglais avec l'offre, les étapes, les forfaits et une section contact",
+            "Un commerce fictif d'exemple, avec une barre pour appeler ou obtenir l'itinéraire sur cellulaire",
+            "Évalue un site actuel sur 10 problèmes avec Playwright",
+            "Bâtit chaque aperçu à partir de faits publics, avec une image avant/après",
+            "Aperçus cachés des moteurs de recherche et retirés après 30 jours",
+            "Chaque message approuvé à la main et conforme à la LCAP",
+            "Une page de confidentialité et une bannière de consentement",
+          ],
+          role: [
+            "Fondé le studio, puis construit seul son site et FTO Aperçus (17 commits)",
+            "Conçu les 10 vérifications de site et le gabarit des aperçus",
+            "Intégré au code les règles de la LCAP et le retrait après 30 jours",
+          ],
+        },
+      },
+      localchat: {
+        tagline: "Une application de clavardage façon ChatGPT, privée, qui roule entièrement sur mon PC",
+        why: "Les conversations, le code et les fichiers ne quittent jamais l'ordinateur. Je voulais voir jusqu'où des modèles locaux sur une carte graphique de 12 Go peuvent aller pour le clavardage de tous les jours et du vrai code, avec les mêmes garde-fous qu'un outil infonuagique.",
+        detail: {
+          overview:
+            "Local Chat est une application de clavardage pour modèles d'IA locaux, inspirée d'une vidéo de dev_with_kev. Un petit serveur Python démarre et arrête llama.cpp, diffuse les réponses vers une page en HTML et JavaScript simples, et enregistre les conversations dans SQLite. En plus du clavardage, il y a une section Code avec un vrai éditeur, un mode Work pour les tâches en plusieurs étapes et un onglet Activity.",
+          description:
+            "Le clavardage affiche les réponses en direct avec leur vitesse, et peut réfléchir d'abord, chercher sur le web avec ses sources, lire des fichiers déposés et prendre la dictée avec un modèle Whisper local. Le menu des modèles liste tous les modèles du PC, regroupés selon leur compatibilité avec le matériel, avec leur vitesse mesurée.\n\nDans Code, on ouvre le dossier d'un projet et on obtient ses fichiers, l'éditeur Monaco et un panneau d'IA. L'IA n'écrit jamais un fichier directement : chaque changement ouvre une carte de révision en rouge et vert, et seul Accept l'enregistre. Chaque enregistrement garde une copie qu'on peut restaurer, et les commandes ne roulent que lorsqu'on clique sur Run. Le dossier est un mur : le serveur refuse tout chemin qui en sort, et des tests essaient d'en sortir. Le serveur n'écoute que sur cet ordinateur et n'utilise rien d'autre que la bibliothèque standard de Python.",
+          features: [
+            "Clavardage en direct avec les modes Think et Web, envoi de fichiers et dictée locale",
+            "Code : un dossier de projet, l'éditeur Monaco et un panneau d'IA dont les changements attendent une révision",
+            "Cartes de révision rouge et vert, une copie de chaque enregistrement, et des commandes lancées seulement sur clic",
+            "Work : des tâches en plusieurs étapes dans un seul dossier, chaque commande attendant un accord",
+            "Activity : ce que fait chaque programme d'IA avec la carte graphique et la mémoire",
+            "Lance llama.cpp lui-même, et fonctionne aussi avec Ollama et LM Studio",
+            "Un serveur Python sans dépendances : rien à installer avec pip ou npm",
+          ],
+          role: [
+            "Développé seul : le serveur Python, la page web et les tests (15 commits)",
+            "Conçu le mur du dossier et écrit les tests qui essaient d'en sortir",
+            "Construit l'onglet Activity à partir des compteurs de Windows, puisque l'outil de NVIDIA n'affiche pas la mémoire par programme sous Windows",
           ],
         },
       },
@@ -373,6 +470,20 @@ export const fr: Dictionary = {
     viewProject: "Voir le projet",
     projectPage: "Page publique du projet",
     items: {
+      spaceApps2026: {
+        name: "NASA Space Apps Challenge 2026",
+        org: "Événement local de Montréal",
+        period: "Hackathon",
+        result: "Gagnant parmi 44 équipes à l'événement local de Montréal",
+        highlights: [
+          "Défi Lunar Landing Site Navigator",
+          "Projet d'équipe",
+          "Données de terrain de la NASA et SPICE",
+          "Jugement mondial en attente",
+        ],
+        badge: "Gagnant · Space Apps Montréal",
+        badgeAria: "Gagnant parmi 44 équipes de l'événement local de Montréal du NASA Space Apps Challenge 2026. Aller à l'événement.",
+      },
       qollabIonq: {
         name: "Qollab × IonQ Global Quantum Hackathon",
         org: "Nœud de l'Université de Sherbrooke, en ligne",

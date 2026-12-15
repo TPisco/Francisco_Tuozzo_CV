@@ -108,28 +108,125 @@ export const es: Dictionary = {
       openLive: "Verlo en línea",
     },
     items: {
-      scentory: {
-        tagline: "Panel de escritorio sin conexión para pequeños negocios",
-        why: "Los pequeños comercios suelen improvisar con hojas de cálculo y herramientas desconectadas. Yo quería una sola aplicación local y rápida que el dueño controle de verdad, con sus propios campos personalizados y un archivo para que nada se pierda.",
+      momentum: {
+        tagline: "Una app social de entrenamiento donde cada punto sigue reglas públicas",
+        why: "Las apps de entrenamiento suelen premiar a quien registra más. Momentum puntúa el esfuerzo con fórmulas que cualquiera puede leer, las calcula en la base de datos para que la app no pueda falsear un puntaje, y mantiene privados por defecto los datos de los estudiantes.",
         detail: {
           overview:
-            "Un panel nativo de Windows que da a los pequeños negocios un lugar fiable para seguir ventas, gastos, inventario y clientes — totalmente sin conexión.",
+            "Momentum es una app social de entrenamiento, pensada primero para los estudiantes de la Université de Sherbrooke: registras una carrera, una sesión de natación o de gimnasio, ganas puntos según reglas publicadas y subes en las clasificaciones con tu equipo en una temporada mensual automática. Es una app Flutter para Android y la web, sobre un backend Supabase, en francés primero y en inglés después.",
           description:
-            "Insight Dashboard nació de una observación simple: muchos pequeños comercios gestionan su administración con hojas de cálculo, notas en papel y herramientas que no se comunican entre sí. Construí una app de escritorio que centraliza todo en una base SQLite en la máquina del dueño, para que el negocio siga funcionando aunque no haya Internet.\n\nLa aplicación cubre todo el ciclo operativo — registrar ventas y compras, seguir gastos (incluidos los recurrentes), gestionar clientes y proveedores, manejar créditos y controlar inventario. Un panel resume los números importantes del día a día. Los campos personalizados adaptan la herramienta a cómo trabaja cada negocio, y un sistema de archivo conserva el historial en lugar de perderlo.",
+            "Cada actividad pasa por las mismas reglas de puntuación, escritas como funciones de PostgreSQL y explicadas en la app. Los equipos tienen de 3 a 8 miembros, y el promedio de un equipo más pequeño se calcula como si tuviera 3, para no castigarlo por su tamaño. Momentum+ añade los récords personales en detalle y un resumen de temporada más completo, pero nunca puntos extra: nadie puede comprar el primer lugar.\n\nLa privacidad fue un requisito desde el primer día. Cada tabla tiene seguridad a nivel de fila, los perfiles son privados por defecto y las herramientas de la Ley 25 de Quebec vienen integradas: exportar todos tus datos y eliminar tu cuenta. Los precios de Momentum+ están definidos, pero el pago todavía no está construido; la app indica que las suscripciones de pago llegarán pronto. El sitio en línea usa una versión más antigua; el video muestra la actual.",
           features: [
-            "Hub administrativo unificado para ventas, compras, gastos e inventario",
-            "Almacenamiento SQLite sin conexión con capa de datos local",
-            "Analíticas del panel para ventas, compras y tendencias de gasto",
-            "Campos personalizados adaptados al flujo de cada negocio",
-            "Gastos recurrentes, créditos y gestión de clientes/proveedores",
-            "Sistema de archivo para conservar registros históricos",
-            "Empaquetado nativo ligero con Tauri",
+            "Registrar una actividad con una foto y los detalles del esfuerzo; los puntos y cualquier récord personal aparecen al instante",
+            "Equipos de 3 a 8 y una temporada mensual automática, con clasificaciones y Salón de la Fama",
+            "Reglas de puntuación publicadas en la app y calculadas en PostgreSQL",
+            "Retos y eventos que los propios miembros organizan",
+            "Seguridad a nivel de fila en cada tabla",
+            "Ley 25 de Quebec: exportación de datos, eliminación de la cuenta, privado por defecto",
+            "143 archivos de pruebas: Flutter, base de datos con pgTAP y Edge Functions",
           ],
           role: [
-            "Diseñé el esquema de base de datos y la capa de persistencia sin conexión",
-            "Construí la interfaz React + TypeScript y las vistas del panel",
-            "Implementé los módulos de negocio de principio a fin (ventas, inventario, créditos, etc.)",
-            "Estructuré y empaqueté la app como un producto de escritorio Tauri mantenible",
+            "Lo construí solo: 240 commits entre la app Flutter y el backend Supabase",
+            "Escribí los requisitos del producto, la especificación de la puntuación con ejemplos resueltos y el modelo de datos",
+            "Construí la puntuación, las temporadas y las clasificaciones en PostgreSQL, detrás de la seguridad a nivel de fila",
+            "Construí las funciones de privacidad y las pruebas que las verifican, hasta la eliminación de la cuenta",
+          ],
+        },
+      },
+      scentory: {
+        tagline: "Un software de gestión sin conexión para pequeños negocios, vendido como app de escritorio",
+        why: "Los pequeños comercios llevan su administración entre hojas de cálculo, papel y herramientas que no se comunican. Scentory Desk lo guarda todo en un solo archivo en la computadora del dueño: funciona sin internet y el dueño conserva sus datos.",
+        detail: {
+          overview:
+            "Scentory Desk es una app de escritorio que lleva la administración de un pequeño negocio en su propia computadora. El módulo Tienda cubre productos, stock, ventas, compras, gastos e informes; el módulo Servicios web cubre ofertas, prospectos, contratos y facturas. La versión 1.1 se vende como descarga para Windows, en inglés, francés y español.",
+          description:
+            "Nació para una tienda de decants de perfume, de ahí las variantes de producto como 5 ml y 10 ml. El modelo de datos siguió siendo genérico, así que la misma app sirve para un taller de velas, un tostador de café o un estudio web: campos personalizados de 16 tipos en productos, clientes, ventas y más, un archivo que puede restaurarlo todo, gastos recurrentes y cuentas de crédito llevadas a mano.\n\nTodo vive en un solo archivo SQLite. Los montos se guardan en centavos enteros, el panel compara cualquier período con el anterior y cada período se exporta a Excel. El módulo Servicios web genera por sí mismo los PDF de contratos y facturas, incluso sin Word, y puede leer en el correo los avisos de transferencia Interac para proponer la factura correspondiente; nada se marca como pagado sin la confirmación del dueño. La app solo se conecta a internet para enviar o leer correos.",
+          features: [
+            "Módulo Tienda: productos con variantes, stock, ventas, compras, gastos e informes",
+            "Módulo Servicios web: ofertas, prospectos, contratos y facturas, con PDF generados por la propia app",
+            "Avisos de transferencia Interac asociados a facturas abiertas, confirmados por el dueño antes de marcarse como pagados",
+            "Un panel que compara cada período con el anterior, con exportación a Excel",
+            "Campos personalizados de 16 tipos, archivo y restauración, gastos recurrentes y cuentas de crédito",
+            "Funciona sin conexión en un solo archivo SQLite, con copia de seguridad y restauración",
+            "Inglés, francés y español, y la marca propia de cada cliente",
+          ],
+          role: [
+            "Lo construí solo: 156 commits, del primer panel a la versión 1.1",
+            "Diseñé el esquema SQLite, las migraciones y la capa de datos sin conexión",
+            "Construí la interfaz en React y TypeScript, y la parte en Rust dentro de Tauri, incluida la lectura de correos",
+            "Escribí 89 archivos de pruebas sobre dinero, stock, recurrencia, facturas y la asociación de pagos Interac",
+          ],
+        },
+      },
+      landerprint: {
+        tagline: "Sitios de alunizaje evaluados según la nave que tendrá que funcionar allí",
+        why: "Un sitio que se ve bien en un mapa puede fallarle a un módulo de aterrizaje real: quizá su panel nunca mire al Sol o su antena nunca alcance la Tierra. LANDERPRINT reúne sitio, fecha, orientación y hardware en una sola vista, y explica cada aprobado, fallo o desconocido en lugar de esconderlos en un solo puntaje.",
+        detail: {
+          overview:
+            "Un explorador interactivo hecho en equipo para el NASA Space Apps Challenge 2026, en el reto Lunar Landing Site Navigator. Eliges uno de siete puntos cerca del polo sur lunar, una semana de octubre de 2027 y una configuración de paneles solares, y luego giras el módulo para ver cómo cambian la energía, la batería, el apuntado hacia la Tierra y la rampa del rover. Ganó el evento local de Montreal entre 44 equipos y espera el juicio global.",
+          description:
+            "El terreno es el modelo de elevación de 5 m del polo sur de la NASA, ampliado con terreno lunar más grueso hasta 300 km para los horizontes. Las direcciones del Sol y de la Tierra vienen de NAIF SPICE y se contrastan con JPL Horizons: 2352 horas-sitio, todas dentro de 0,01°. Un pipeline en Python convierte los datos en archivos versionados con huellas, y el navegador verifica esas huellas antes de usar nada.\n\nYo construí dos de los motores. El motor de comunicaciones comprueba si la Tierra supera la línea del horizonte del terreno a la altura de la antena y cae dentro del haz que alcanza el cardán. El motor de terreno convierte coordenadas lunares a la cuadrícula del mapa, lee las pendientes de la NASA y examina el suelo a lo largo de la rampa del rover. Cuando faltan datos de terreno, el resultado queda como desconocido en lugar de convertirse en un aprobado.\n\nEs un prototipo de investigación educativo, no una herramienta de planificación de vuelo, y no cuenta con el respaldo de la NASA. Los siete puntos son exploratorios y el hardware es hipotético.",
+          features: [
+            "Siete puntos exploratorios cerca del polo sur lunar y dos ventanas de una semana en octubre de 2027, hora por hora",
+            "Cuatro configuraciones de paneles con los mismos 2,0 m² de celdas, de paneles fijos a un seguidor ideal",
+            "Gira el módulo para ver cambiar juntos la energía, la reserva de batería, el apuntado hacia la Tierra y la rampa",
+            "Una vista de horizonte 2D y una escena de terreno 3D interactiva con línea de tiempo",
+            "Terreno de la NASA y geometría SPICE, contrastados con JPL Horizons",
+            "Un motivo para cada aprobado, fallo o desconocido, con los límites de los datos",
+          ],
+          role: [
+            "Construí el motor de comunicaciones: la Tierra sobre el horizonte a la altura de la antena y al alcance del cardán",
+            "Construí el motor de terreno: proyección del mapa, lectura de pendientes y examen de la rampa sobre el terreno de 5 m de la NASA",
+            "Escribí las pruebas de ambos motores, incluido el terreno faltante que queda como desconocido",
+            "Proyecto en equipo; todo el equipo aparece en los créditos del sitio en línea",
+          ],
+        },
+      },
+      fto: {
+        tagline: "Mi estudio web para negocios locales, y la herramienta que le consigue clientes",
+        why: "Muchos negocios locales todavía no tienen sitio web, o tienen uno difícil de usar en el teléfono. En lugar de llamar en frío, le muestro a cada dueño una vista previa gratuita de su propio sitio nuevo, hecha con su información pública, antes de ofrecerle nada.",
+        detail: {
+          overview:
+            "FTO Distribution es mi estudio web en Quebec. Su sitio, en francés e inglés, explica la vista previa gratuita, los pasos, lo que incluye y los paquetes, con un negocio ficticio para probar. Detrás está FTO Aperçus, una herramienta en Node.js que construí para encontrar negocios locales, evaluar su sitio actual y crear para cada uno una vista previa de una página.",
+          description:
+            "FTO Aperçus funciona como un pipeline. Importa una lista de negocios o encuentra nuevos, y luego Playwright abre cada sitio actual y lo evalúa según 10 problemas, como un diseño que se rompe en el teléfono, la falta de HTTPS, una carga de más de 4 segundos o ningún botón claro para llamar o reservar. Para los mejores prospectos, crea una vista previa con la información pública del negocio y toma capturas y una imagen de antes y después.\n\nLas reglas forman parte del código. Las vistas previas están ocultas a los buscadores y se retiran a los 30 días, salvo que el dueño esté conversando conmigo. Cada mensaje es un borrador que yo apruebo, y todos cumplen la ley antispam de Canadá (CASL): quién escribe, una dirección postal y una forma de darse de baja. La demo usa solo el ejemplo ficticio, nunca un negocio real.",
+          features: [
+            "Un sitio en francés e inglés con la oferta, los pasos, los paquetes y una sección de contacto",
+            "Un negocio ficticio de ejemplo, con una barra para llamar o pedir indicaciones en el teléfono",
+            "Evalúa un sitio actual según 10 problemas con Playwright",
+            "Crea cada vista previa con datos públicos, con una imagen de antes y después",
+            "Vistas previas ocultas a los buscadores y retiradas a los 30 días",
+            "Cada mensaje aprobado a mano y conforme a la CASL",
+            "Una página de privacidad y un aviso de consentimiento",
+          ],
+          role: [
+            "Fundé el estudio y construí solo su sitio y FTO Aperçus (17 commits)",
+            "Diseñé las 10 verificaciones de sitio y la plantilla de las vistas previas",
+            "Integré en el código las reglas de la CASL y el retiro a los 30 días",
+          ],
+        },
+      },
+      localchat: {
+        tagline: "Un chat privado al estilo de ChatGPT que funciona completamente en mi PC",
+        why: "Las conversaciones, el código y los archivos nunca salen de la computadora. Quería ver hasta dónde llegan los modelos locales en una tarjeta gráfica de 12 GB para el chat diario y para programar de verdad, con las mismas protecciones que esperaría de una herramienta en la nube.",
+        detail: {
+          overview:
+            "Local Chat es una app de chat para modelos de IA locales, inspirada en un video de dev_with_kev. Un pequeño servidor en Python inicia y detiene llama.cpp, transmite las respuestas a una página en HTML y JavaScript simples y guarda los chats en SQLite. Además del chat, tiene una sección Code con un editor de verdad, un modo Work para tareas de varios pasos y una pestaña Activity.",
+          description:
+            "El chat muestra las respuestas en directo con su velocidad, y puede pensar primero, buscar en la web con fuentes, leer archivos arrastrados y escribir por voz con un modelo Whisper local. El menú de modelos lista todos los modelos del PC, agrupados según cómo encajan en el hardware, con su velocidad medida.\n\nEn Code, abres la carpeta de un proyecto y obtienes sus archivos, el editor Monaco y un panel de IA. La IA nunca escribe un archivo directamente: cada cambio abre una tarjeta de revisión en rojo y verde, y solo Accept lo guarda. Cada guardado conserva una copia que se puede restaurar, y los comandos solo se ejecutan al hacer clic en Run. La carpeta es un muro: el servidor rechaza cualquier ruta que salga de ella, y hay pruebas que intentan escaparse. El servidor solo escucha en esta computadora y no usa nada más que la biblioteca estándar de Python.",
+          features: [
+            "Chat en directo con los modos Think y Web, carga de archivos y dictado local",
+            "Code: una carpeta de proyecto, el editor Monaco y un panel de IA cuyos cambios esperan revisión",
+            "Tarjetas de revisión en rojo y verde, una copia de cada guardado y comandos que solo corren con un clic",
+            "Work: tareas de varios pasos dentro de una carpeta, con cada comando esperando tu aprobación",
+            "Activity: qué hace cada programa de IA con la tarjeta gráfica y la memoria",
+            "Ejecuta llama.cpp por sí mismo, y también funciona con Ollama y LM Studio",
+            "Un servidor Python sin dependencias: nada que instalar con pip ni npm",
+          ],
+          role: [
+            "Lo construí solo: el servidor en Python, la página web y las pruebas (15 commits)",
+            "Diseñé el muro de la carpeta y escribí las pruebas que intentan escaparse",
+            "Construí la pestaña Activity con los contadores de Windows, ya que la herramienta de NVIDIA no muestra la memoria por programa en Windows",
           ],
         },
       },
@@ -373,6 +470,20 @@ export const es: Dictionary = {
     viewProject: "Ver el proyecto",
     projectPage: "Página pública del proyecto",
     items: {
+      spaceApps2026: {
+        name: "NASA Space Apps Challenge 2026",
+        org: "Evento local de Montreal",
+        period: "Hackathon",
+        result: "Ganador entre 44 equipos en el evento local de Montreal",
+        highlights: [
+          "Reto Lunar Landing Site Navigator",
+          "Proyecto en equipo",
+          "Datos de terreno de la NASA y SPICE",
+          "Juicio global pendiente",
+        ],
+        badge: "Ganador · Space Apps Montreal",
+        badgeAria: "Ganador entre 44 equipos del evento local de Montreal del NASA Space Apps Challenge 2026. Ir al evento.",
+      },
       qollabIonq: {
         name: "Qollab × IonQ Global Quantum Hackathon",
         org: "Nodo de la Université de Sherbrooke, en línea",

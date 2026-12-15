@@ -15,6 +15,10 @@ import {
   faEnvelope,
   faMusic,
   faBriefcase,
+  faPersonRunning,
+  faMoon,
+  faStore,
+  faComments,
 } from "@fortawesome/free-solid-svg-icons";
 import { faGithub, faLinkedin } from "@fortawesome/free-brands-svg-icons";
 // Type-only, so this does not create a runtime cycle with the dictionaries.
@@ -80,7 +84,11 @@ export const skillMeta: { id: SkillId; icon: IconDefinition }[] = [
 ];
 
 export type ProjectId =
+  | "momentum"
   | "scentory"
+  | "landerprint"
+  | "fto"
+  | "localchat"
   | "phaseshift"
   | "lunayla"
   | "orbital"
@@ -114,13 +122,37 @@ export type ProjectMeta = {
 /** Listed in this order on the home page, strongest first. */
 export const projectMeta: ProjectMeta[] = [
   {
+    id: "momentum",
+    name: "Momentum",
+    icon: faPersonRunning,
+    tint: "#e5e6dc",
+    tech: ["Flutter", "Dart", "Supabase", "PostgreSQL", "Edge Functions", "pgTAP"],
+    // The repo is private. The live site runs an older build than the one in the video.
+    liveUrl: "https://www.momentumqc.ca/",
+    videoUrl: "https://youtu.be/FfuzVM33EeA",
+    preview: { clip: true },
+  },
+  {
     id: "scentory",
-    name: "Insight Dashboard",
+    // Sold under this name since version 1.0 (December 2026); the id keeps old links working.
+    name: "Scentory Desk",
     icon: faChartColumn,
     tint: "#efe3d4",
-    tech: ["Tauri", "React", "TypeScript", "SQLite"],
-    videoUrl: "https://youtu.be/TRFo4u2JtcM?si=R_PUnw9no61y9mDk",
+    tech: ["Tauri", "Rust", "React", "TypeScript", "SQLite"],
+    videoUrl: "https://youtu.be/YS0QVDGu8KM",
     preview: { clip: true },
+  },
+  {
+    id: "landerprint",
+    name: "LANDERPRINT",
+    icon: faMoon,
+    tint: "#e4e3e0",
+    tech: ["React", "TypeScript", "three.js", "Vite", "Python", "NASA SPICE", "Vitest"],
+    github: ["https://github.com/AmineBaha-oss/Nasa"],
+    liveUrl: "https://landerprint.vercel.app/",
+    videoUrl: "https://youtu.be/sb91xbafZno",
+    preview: { clip: true },
+    award: "spaceApps2026",
   },
   {
     id: "phaseshift",
@@ -136,15 +168,24 @@ export const projectMeta: ProjectMeta[] = [
     award: "qollabIonq",
   },
   {
-    id: "lunayla",
-    name: "Lunayla",
-    icon: faMusic,
-    tint: "#eee1e2",
-    tech: ["Astro", "TypeScript", "CSS", "Vercel"],
-    github: ["https://github.com/TPisco/SitePersonnelLuna"],
-    // The root address sends visitors to their own language.
-    liveUrl: "https://lunayla-officiel.vercel.app/",
-    // Clip recorded from the live site with scripts/record-scroll.mjs; there is no video to embed.
+    id: "fto",
+    name: "FTO Distribution",
+    icon: faStore,
+    tint: "#e9e2d7",
+    tech: ["Node.js", "Playwright", "JavaScript", "HTML", "CSS", "Vercel"],
+    // The repo is private.
+    liveUrl: "https://www.ftodistribution.com/",
+    videoUrl: "https://youtu.be/sWHfAW7VVx0",
+    preview: { clip: true },
+  },
+  {
+    id: "localchat",
+    name: "Local Chat",
+    icon: faComments,
+    tint: "#e6e3dc",
+    tech: ["Python", "JavaScript", "HTML", "CSS", "llama.cpp", "SQLite"],
+    // The repo is private and the app runs on one PC, so the video is the only way to see it.
+    videoUrl: "https://youtu.be/yzpF8et-Qiw",
     preview: { clip: true },
   },
   {
@@ -154,6 +195,18 @@ export const projectMeta: ProjectMeta[] = [
     tint: "#e6e4de",
     tech: ["Python", "FastAPI", "pandas", "React", "TypeScript", "three.js", "D3"],
     videoUrl: "https://youtu.be/xgqhYqRX7Ow",
+    preview: { clip: true },
+  },
+  {
+    id: "lunayla",
+    name: "Lunayla",
+    icon: faMusic,
+    tint: "#eee1e2",
+    tech: ["Astro", "TypeScript", "CSS", "Vercel"],
+    github: ["https://github.com/TPisco/SitePersonnelLuna"],
+    // The root address sends visitors to their own language.
+    liveUrl: "https://lunayla-officiel.vercel.app/",
+    // Clip recorded from the live site with scripts/record-scroll.mjs; there is no video to embed.
     preview: { clip: true },
   },
   {
@@ -244,13 +297,17 @@ export type EducationId = "bacc" | "dec";
 
 export const educationOrder: EducationId[] = ["bacc", "dec"];
 
-export type EventId = "qollabIonq" | "cursorHackathon";
+export type EventId = "spaceApps2026" | "qollabIonq" | "cursorHackathon";
 
 /** Most recent first. */
-export const eventOrder: EventId[] = ["qollabIonq", "cursorHackathon"];
+export const eventOrder: EventId[] = ["spaceApps2026", "qollabIonq", "cursorHackathon"];
 
 /** Links shown under an event: the project built there and its public page. */
 export const eventMeta: Partial<Record<EventId, { projectId?: ProjectId; url?: string }>> = {
+  spaceApps2026: {
+    projectId: "landerprint",
+    url: "https://landerprint.vercel.app/",
+  },
   qollabIonq: {
     projectId: "phaseshift",
     url: "https://qollab.xyz/u/Ryoto/quantum-interference-game",

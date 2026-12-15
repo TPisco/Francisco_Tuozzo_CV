@@ -8,6 +8,17 @@ Numbers come from measurements on production builds, not estimates.
 
 ## Projects
 
+### Eight projects → twelve, strongest first, and the dashboard's new name
+- **Before:** eight projects, led by Insight Dashboard and its V1 video. Momentum, LANDERPRINT, FTO Distribution and Local Chat weren't on the site, and Events had no NASA Space Apps entry.
+- **Why:** they're your newest and strongest work: a full-stack app on a database you designed (Momentum), a NASA Space Apps local win (LANDERPRINT), a real business with its own tooling (FTO Distribution) and a local AI app (Local Chat). The dashboard has been sold as Scentory Desk since version 1.0 and has a new V2 demo.
+- **Gained:**
+  - Twelve projects in this order: Momentum, Scentory Desk, LANDERPRINT, Phase Shift, FTO Distribution, Local Chat, Orbital, Lunayla, Vert l'avenir, Online card game, Larp Life, KnightRPG.
+  - Case studies in English, French and Spanish for the four new projects. Every number comes from the project's own repo or README.
+  - Scentory Desk rewritten for version 1.1 (Shop and Web services packs, Interac matching, contract and invoice PDFs), with the V2 video. Its address stays /projects/scentory.
+  - NASA Space Apps Challenge 2026 in Events (winner out of 44 teams at the Montreal local event, global judging pending), with a badge on LANDERPRINT that leads to it.
+  - New demo videos for Momentum, FTO Distribution and Local Chat, published on your YouTube channel and shown on their project pages, plus hover clips for all five.
+  - Momentum's page says plainly that Momentum+ payment isn't built yet, and a browser test checks it stays that way.
+
 ### Two featured cards and a "few more" list → one list with a hover preview
 - **Before:** two big featured projects, then the rest in a short "A few more, in brief" list. Visitors had to read before they saw anything.
 - **Why:** recruiters skim. Every project should be one glance and one click away.

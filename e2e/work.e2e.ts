@@ -6,18 +6,19 @@ const projectCards = (page: import("@playwright/test").Page) =>
 test("every project has a card, and a card opens its case study", async ({ page }) => {
   await page.goto("/");
 
-  await expect(projectCards(page)).toHaveCount(8);
+  await expect(projectCards(page)).toHaveCount(12);
 
-  await projectCards(page).first().getByRole("link", { name: "Insight Dashboard" }).click();
+  await projectCards(page).first().getByRole("link", { name: "Momentum" }).click();
 
-  await expect(page).toHaveURL(/\/projects\/scentory$/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Insight Dashboard");
+  await expect(page).toHaveURL(/\/projects\/momentum$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Momentum");
 });
 
 test("clicking a card's preview opens its case study, not only its title", async ({ page }) => {
   await page.goto("/");
   const poster = page.locator("#project-phaseshift img").first();
-  await poster.evaluate((el) => el.scrollIntoView({ block: "center" }));
+  // The page scrolls smoothly; jump instead, so the click lands where the preview ends up.
+  await poster.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
   await page.waitForTimeout(300);
 
   const box = await poster.boundingBox();
@@ -31,8 +32,8 @@ test("the list says up front how many projects there are, and links to each", as
   await page.goto("/");
   const index = page.getByRole("navigation", { name: "All projects" });
   await expect(index).toBeInViewport();
-  await expect(page.getByText("8 projects")).toBeVisible();
-  await expect(index.getByRole("link")).toHaveCount(8);
+  await expect(page.getByText("12 projects")).toBeVisible();
+  await expect(index.getByRole("link")).toHaveCount(12);
 
   await index.getByRole("link", { name: "Orbital" }).click();
   await expect(page.locator("#project-orbital")).toBeInViewport();
@@ -40,11 +41,11 @@ test("the list says up front how many projects there are, and links to each", as
 
 test("a Next project button walks through the list and is gone on the last card", async ({ page }) => {
   await page.goto("/");
-  await page.locator("#project-scentory").scrollIntoViewIfNeeded();
-  const next = page.getByRole("button", { name: /Next project: Phase Shift/ });
+  await page.locator("#project-momentum").scrollIntoViewIfNeeded();
+  const next = page.getByRole("button", { name: /Next project: Scentory Desk/ });
   await expect(next).toBeVisible();
   await next.click();
-  await expect(page.locator("#project-phaseshift")).toBeInViewport({ ratio: 0.5 });
+  await expect(page.locator("#project-scentory")).toBeInViewport({ ratio: 0.5 });
 
   await page.locator("#project-knightrpg").scrollIntoViewIfNeeded();
   await page.waitForTimeout(400);
@@ -53,7 +54,7 @@ test("a Next project button walks through the list and is gone on the last card"
 
 test("each card says where it sits in the list", async ({ page }) => {
   await page.goto("/");
-  await expect(projectCards(page).first().getByText("01 / 08")).toBeVisible();
+  await expect(projectCards(page).first().getByText("01 / 12")).toBeVisible();
 });
 
 test("the hackathon badge on Phase Shift leads to the event on the Info page", async ({ page }) => {
@@ -63,6 +64,29 @@ test("the hackathon badge on Phase Shift leads to the event on the Info page", a
 
   await expect(page).toHaveURL(/\/info#event-qollabIonq$/);
   await expect(page.locator("#event-qollabIonq")).toBeInViewport();
+});
+
+test("the Space Apps badge on LANDERPRINT leads to the event on the Info page", async ({ page }) => {
+  await page.goto("/");
+
+  await projectCards(page).getByRole("link", { name: /Winner · Space Apps Montreal/ }).click();
+
+  await expect(page).toHaveURL(/\/info#event-spaceApps2026$/);
+  await expect(page.locator("#event-spaceApps2026")).toBeInViewport();
+  await expect(page.locator("#event-spaceApps2026").getByRole("link", { name: /See the project/ })).toHaveAttribute(
+    "href",
+    /\/projects\/landerprint$/,
+  );
+  await expect(page.locator("#event-spaceApps2026").getByRole("link", { name: /Public project page/ })).toHaveAttribute(
+    "href",
+    "https://landerprint.vercel.app/",
+  );
+});
+
+test("Momentum's case study never claims payment works", async ({ page }) => {
+  await page.goto("/projects/momentum");
+
+  await expect(page.getByText(/payment isn't built yet/)).toBeVisible();
 });
 
 test.describe("scroll scaling", () => {

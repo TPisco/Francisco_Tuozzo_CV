@@ -236,6 +236,23 @@ export interface Dictionary {
     playAnyway: string;
   };
 
+  /** The page for an address the site doesn't have (404). */
+  notFound: {
+    eyebrow: string;
+    headingLead: string;
+    headingAccent: string;
+    lead: string;
+    leadMuted: string;
+    /** The main button, back to the home page. */
+    home: string;
+    /** The quieter link under it, to the Play page. */
+    play: string;
+    /** Under the photo. */
+    caption: string;
+    /** The photo, for screen readers. */
+    imageAlt: string;
+  };
+
   /** Each game's card on the Play page. What a game says once open lives in its own folder (src/games/<slug>/copy.ts). */
   games: Record<GameId, GameCardCopy>;
 }

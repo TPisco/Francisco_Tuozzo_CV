@@ -565,6 +565,18 @@ export const fr: Dictionary = {
     playAnyway: "Jouer quand même",
   },
 
+  notFound: {
+    eyebrow: "Erreur 404",
+    headingLead: "Vous semblez",
+    headingAccent: "perdu.",
+    lead: "Cette page n'existe pas, ou elle a déménagé.",
+    leadMuted: "Pas d'inquiétude, je vous ramène à la maison.",
+    home: "Ramenez-moi à l'accueil",
+    play: "ou jouez à un jeu pendant que vous êtes là",
+    caption: "Trouvée sur le trottoir : une page perdue.",
+    imageAlt: "Ma version 3D accroupie sur un trottoir d'automne, qui soulève une boîte en carton marquée 404 d'où sort un chiot.",
+  },
+
   games: {
     runFrancisco: {
       title: "Cours, Francisco !",

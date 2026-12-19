@@ -565,6 +565,18 @@ export const en: Dictionary = {
     playAnyway: "Play anyway",
   },
 
+  notFound: {
+    eyebrow: "Error 404",
+    headingLead: "You seem to be",
+    headingAccent: "lost.",
+    lead: "This page doesn't exist, or it moved.",
+    leadMuted: "Don't worry, I'll take you home.",
+    home: "Take me home",
+    play: "or play a game while you're here",
+    caption: "Found on the sidewalk: one lost page.",
+    imageAlt: "The 3D version of me crouching on an autumn sidewalk, lifting a cardboard box marked 404 with a puppy peeking out of it.",
+  },
+
   games: {
     runFrancisco: {
       title: "Run, Francisco!",

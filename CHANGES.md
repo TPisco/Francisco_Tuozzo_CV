@@ -78,6 +78,11 @@ Numbers come from measurements on production builds, not estimates.
 - **Why:** you wanted them back, each sitting right next to its own label.
 - **Gained:** each link is recognisable at a glance.
 
+### Default error page → a 404 page of its own
+- **Before:** an address the site doesn't have showed Next.js's plain black-and-white error, with no navbar and no way back.
+- **Why:** a lost visitor hit a dead end that didn't look like the site.
+- **Gained:** "You seem to be lost." in the site's own card, with the 3D me picking up a lost puppy in a box marked 404, a "Take me home" button and a link to the games. It keeps the navbar and footer, comes in English, French and Spanish, and tells search engines not to index it.
+
 ---
 
 ## Info page

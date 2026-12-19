@@ -33,7 +33,7 @@ test("a click anywhere outside the card closes it, even just under it", async ({
   await expect(card).toBeHidden();
 });
 
-test("it sits level with the next-project pill, and above it on a phone", async ({ page }) => {
+test("it sits level with the next-project pill; on a phone the pill gives way", async ({ page }) => {
   await page.goto("/");
   const pill = page.getByRole("button", { name: /^Next project/ });
   const dock = page.getByRole("button", { name: "Contact me" });
@@ -48,13 +48,13 @@ test("it sits level with the next-project pill, and above it on a phone", async 
     expect(Math.abs(p.y + p.height - (d.y + d.height))).toBeLessThan(1.5);
   }).toPass();
 
-  // On a phone the pill takes the width, so the button waits above it.
+  // On a phone the pill would reach the button, so it doesn't show; the button keeps its corner.
   await page.setViewportSize({ width: 375, height: 812 });
-  await showPill();
-  await expect(async () => {
-    const [p, d] = [(await pill.boundingBox())!, (await dock.boundingBox())!];
-    expect(d.y + d.height).toBeLessThanOrEqual(p.y - 4);
-  }).toPass();
+  await page.locator("#project-scentory").evaluate((el) => el.scrollIntoView({ block: "start", behavior: "instant" }));
+  await expect(dock).toBeVisible();
+  await expect(pill).toBeHidden();
+  const d = (await dock.boundingBox())!;
+  expect(812 - (d.y + d.height)).toBeLessThan(24);
 });
 
 test("it steps aside where the footer already shows the same links", async ({ page }) => {

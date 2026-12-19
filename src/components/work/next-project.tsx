@@ -12,6 +12,8 @@ type Item = { id: string; name: string };
  * there because most visitors took the first big card for the whole list.
  * It leaves once the last card is in view. Clicking scrolls to the next card
  * and moves keyboard focus to its title, so Tab carries on from there.
+ * Where it's too wide to leave the contact button its corner (phones), it
+ * doesn't show at all.
  */
 export function NextProject({ items, label }: { items: Item[]; label: string }) {
   const [current, setCurrent] = useState(0);
@@ -50,32 +52,32 @@ export function NextProject({ items, label }: { items: Item[]; label: string }) 
   }, [items]);
 
   const next = items[current + 1];
-  const shown = inList && Boolean(next);
+  const shown = inList && Boolean(next) && !crowded;
 
-  // The contact button in the corner sits level with this pill. Where the pill
-  // is too wide to leave it room (phones), it rises above the pill instead.
+  // The contact button sits in the bottom-right corner, level with this pill.
+  // Where the pill would reach it (phones), the pill stays away. Once it has,
+  // it stays away until the window changes size, so it doesn't come and go
+  // as the project names change its width.
   useEffect(() => {
     const pill = pillRef.current;
     if (!pill) return;
-    const check = () => {
+    const overlaps = () => {
       const dock = document.querySelector(".contact-dock > button");
-      setCrowded(Boolean(dock) && pill.getBoundingClientRect().right + 12 > dock!.getBoundingClientRect().left);
+      return Boolean(dock) && pill.getBoundingClientRect().right + 12 > dock!.getBoundingClientRect().left;
     };
+    const check = () => {
+      if (overlaps()) setCrowded(true);
+    };
+    const onResize = () => setCrowded(overlaps());
     check();
     const observer = new ResizeObserver(check);
     observer.observe(pill);
-    window.addEventListener("resize", check);
+    window.addEventListener("resize", onResize);
     return () => {
       observer.disconnect();
-      window.removeEventListener("resize", check);
+      window.removeEventListener("resize", onResize);
     };
   }, []);
-
-  useEffect(() => {
-    const root = document.documentElement;
-    root.toggleAttribute("data-dock-above-pill", shown && crowded);
-    return () => root.removeAttribute("data-dock-above-pill");
-  }, [shown, crowded]);
 
   const go = () => {
     if (!next) return;

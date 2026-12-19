@@ -80,7 +80,7 @@ export function ContactDock() {
     // so a click beside the button reaches the page and closes the card.
     <div
       ref={ref}
-      className={`contact-dock pointer-events-none fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-4 z-40 flex flex-col items-end transition-[opacity,transform,translate,visibility] duration-200 ease-out sm:right-6 ${
+      className={`contact-dock pointer-events-none fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-4 z-40 flex flex-col items-end transition-[opacity,transform,visibility] duration-200 ease-out sm:right-6 ${
         aside ? "invisible translate-y-2 opacity-0" : "visible"
       }`}
     >

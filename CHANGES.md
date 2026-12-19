@@ -86,7 +86,7 @@ Numbers come from measurements on production builds, not estimates.
 ### Contact only at the bottom of Info → a contact button on every page
 - **Before:** to write to me, a visitor had to find the contact section at the very end of Info, or the footer; the phone menu had no email at all.
 - **Why:** reaching me was harder than it should be.
-- **Gained:** a small envelope button in the bottom-right corner of every page. It opens a card with my address and a copy button, "Write an email", LinkedIn and a link to the full form. It steps aside when the footer or the contact section is on screen, and sits level with the next-project pill, rising above it only on phones, where the pill leaves it no room.
+- **Gained:** a small envelope button in the bottom-right corner of every page. It opens a card with my address and a copy button, "Write an email", LinkedIn and a link to the full form. It steps aside when the footer or the contact section is on screen, and sits level with the next-project pill. On phones, where the two would touch, the pill doesn't show.
 
 ---
 

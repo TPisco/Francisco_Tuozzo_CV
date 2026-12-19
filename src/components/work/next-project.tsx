@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/icon";
 import { faArrowDown } from "@fortawesome/free-solid-svg-icons";
 
@@ -16,6 +16,8 @@ type Item = { id: string; name: string };
 export function NextProject({ items, label }: { items: Item[]; label: string }) {
   const [current, setCurrent] = useState(0);
   const [inList, setInList] = useState(false);
+  const pillRef = useRef<HTMLButtonElement>(null);
+  const [crowded, setCrowded] = useState(false);
 
   useEffect(() => {
     let frame = 0;
@@ -50,6 +52,31 @@ export function NextProject({ items, label }: { items: Item[]; label: string }) 
   const next = items[current + 1];
   const shown = inList && Boolean(next);
 
+  // The contact button in the corner sits level with this pill. Where the pill
+  // is too wide to leave it room (phones), it rises above the pill instead.
+  useEffect(() => {
+    const pill = pillRef.current;
+    if (!pill) return;
+    const check = () => {
+      const dock = document.querySelector(".contact-dock > button");
+      setCrowded(Boolean(dock) && pill.getBoundingClientRect().right + 12 > dock!.getBoundingClientRect().left);
+    };
+    check();
+    const observer = new ResizeObserver(check);
+    observer.observe(pill);
+    window.addEventListener("resize", check);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", check);
+    };
+  }, []);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    root.toggleAttribute("data-dock-above-pill", shown && crowded);
+    return () => root.removeAttribute("data-dock-above-pill");
+  }, [shown, crowded]);
+
   const go = () => {
     if (!next) return;
     const card = document.getElementById(`project-${next.id}`);
@@ -68,6 +95,7 @@ export function NextProject({ items, label }: { items: Item[]; label: string }) 
       }`}
     >
       <button
+        ref={pillRef}
         type="button"
         onClick={go}
         aria-label={next ? `${label}: ${next.name}` : label}

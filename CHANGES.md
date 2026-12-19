@@ -83,9 +83,19 @@ Numbers come from measurements on production builds, not estimates.
 - **Why:** a lost visitor hit a dead end that didn't look like the site.
 - **Gained:** "You seem to be lost." in the site's own card, with the 3D me picking up a lost puppy in a box marked 404, a "Take me home" button and a link to the games. It keeps the navbar and footer, comes in English, French and Spanish, and tells search engines not to index it.
 
+### Contact only at the bottom of Info → a contact button on every page
+- **Before:** to write to me, a visitor had to find the contact section at the very end of Info, or the footer; the phone menu had no email at all.
+- **Why:** reaching me was harder than it should be.
+- **Gained:** a small envelope button in the bottom-right corner of every page. It opens a card with my address and a copy button, "Write an email", LinkedIn and a link to the full form. It steps aside when the footer or the contact section is on screen, and sits level with the next-project pill, rising above it only on phones, where the pill leaves it no room.
+
 ---
 
 ## Info page
+
+### More of what I've shipped with in the skills
+- **Before:** the skills left out tools that my projects use: React, three.js, Python, NumPy, Node.js and Hugging Face. Jira wasn't listed either.
+- **Why:** they're in LANDERPRINT, Orbital, Local Chat, Phase Shift, FTO Distribution and Scentory Desk, but the skills didn't say so.
+- **Gained:** each one in its group (Databases became "Data & AI") and in the scrolling logo strip.
 
 ### Sections on the home page → an Info page of bubbles
 - **Before:** experience, education, events and contact were sections of the long home page.

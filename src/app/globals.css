@@ -240,6 +240,13 @@ html[data-intro="play"] .animate-rise {
   animation-delay: 2.15s !important;
 }
 
+/* The contact button in the corner sits level with the next-project pill
+   (same bottom, same height). Where the pill leaves it no room (phones), the
+   button rises above it while the pill shows (NextProject sets the attribute). */
+html[data-dock-above-pill] .contact-dock {
+  translate: 0 -3.75rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .intro {
     display: none;

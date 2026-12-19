@@ -51,18 +51,18 @@ export const en: Dictionary = {
     groups: {
       frontend: {
         category: "Frontend",
-        note: "Building interfaces and SPA front-ends.",
-        skills: ["Angular", "TypeScript", "JavaScript", "HTML", "CSS"],
+        note: "Interfaces, single-page apps and 3D in the browser.",
+        skills: ["Angular", "React", "TypeScript", "JavaScript", "three.js", "HTML", "CSS"],
       },
       backend: {
         category: "Backend",
         note: "Server-side logic and MVC web apps.",
-        skills: ["C#", "ASP.NET Core MVC", "Java", "Kotlin", "VBA"],
+        skills: ["C#", "ASP.NET Core MVC", "Python", "Node.js", "Java", "Kotlin", "VBA"],
       },
       databases: {
-        category: "Databases",
-        note: "Schema design and data access.",
-        skills: ["SQL", "SQL Server", "Entity Framework Core", "Relational design"],
+        category: "Data & AI",
+        note: "Databases, numerical code and AI models.",
+        skills: ["SQL", "SQL Server", "Entity Framework Core", "Relational design", "NumPy", "Hugging Face Transformers"],
       },
       desktop: {
         category: "Desktop & app dev",
@@ -72,7 +72,7 @@ export const en: Dictionary = {
       tools: {
         category: "Tools & DevOps",
         note: "How I build, version, and ship.",
-        skills: ["Git & GitHub", "Azure DevOps", "Azure", "Visual Studio", "VS Code", "PowerShell"],
+        skills: ["Git & GitHub", "Azure DevOps", "Jira", "Azure", "Visual Studio", "VS Code", "PowerShell"],
       },
       other: {
         category: "Other strengths",
@@ -563,6 +563,16 @@ export const en: Dictionary = {
     touch: "Touch",
     rotate: "Turn your phone sideways for a bigger view.",
     playAnyway: "Play anyway",
+  },
+
+  contactDock: {
+    button: "Contact me",
+    title: "Let's talk.",
+    lead: "Email is the quickest way to reach me.",
+    copy: "Copy my email address",
+    copied: "Address copied",
+    write: "Write an email",
+    form: "Or send a message",
   },
 
   notFound: {

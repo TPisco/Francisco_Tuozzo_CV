@@ -236,6 +236,21 @@ export interface Dictionary {
     playAnyway: string;
   };
 
+  /** The small contact button in the corner of every page, and its card. */
+  contactDock: {
+    /** The envelope button's name, for screen readers. */
+    button: string;
+    title: string;
+    lead: string;
+    /** The copy button's accessible name. */
+    copy: string;
+    /** Shown and read out once the address is copied. */
+    copied: string;
+    write: string;
+    /** Link to the full form on Info. */
+    form: string;
+  };
+
   /** The page for an address the site doesn't have (404). */
   notFound: {
     eyebrow: string;

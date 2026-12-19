@@ -265,7 +265,9 @@ export const experienceOrder: ExperienceId[] = [
 
 /**
  * Logos for the scrolling skills strip. `file` is the basename of an SVG in
- * /public/logos (vendored from the MIT-licensed devicon set).
+ * /public/logos: most come from the MIT-licensed devicon set; Python, NumPy,
+ * Node.js, three.js and Jira from the CC0 simple-icons set, in each brand's
+ * colour; Hugging Face is its own full-colour logo.
  */
 export type TechLogo = { name: string; file: string };
 
@@ -276,6 +278,11 @@ export const techLogos: TechLogo[] = [
   { name: "TypeScript", file: "typescript" },
   { name: "JavaScript", file: "javascript" },
   { name: "React", file: "react" },
+  { name: "three.js", file: "threejs" },
+  { name: "Node.js", file: "nodejs" },
+  { name: "Python", file: "python" },
+  { name: "NumPy", file: "numpy" },
+  { name: "Hugging Face", file: "huggingface" },
   { name: "HTML5", file: "html5" },
   { name: "CSS3", file: "css3" },
   { name: "Java", file: "java" },
@@ -286,6 +293,7 @@ export const techLogos: TechLogo[] = [
   { name: "Godot", file: "godot" },
   { name: "Git", file: "git" },
   { name: "GitHub", file: "github" },
+  { name: "Jira", file: "jira" },
   { name: "Azure", file: "azure" },
   { name: "Azure DevOps", file: "azuredevops" },
   { name: "Visual Studio", file: "visualstudio" },

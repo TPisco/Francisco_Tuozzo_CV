@@ -51,18 +51,18 @@ export const fr: Dictionary = {
     groups: {
       frontend: {
         category: "Frontend",
-        note: "Interfaces et applications monopages.",
-        skills: ["Angular", "TypeScript", "JavaScript", "HTML", "CSS"],
+        note: "Interfaces, applications monopages et 3D dans le navigateur.",
+        skills: ["Angular", "React", "TypeScript", "JavaScript", "three.js", "HTML", "CSS"],
       },
       backend: {
         category: "Backend",
         note: "Logique serveur et applications web MVC.",
-        skills: ["C#", "ASP.NET Core MVC", "Java", "Kotlin", "VBA"],
+        skills: ["C#", "ASP.NET Core MVC", "Python", "Node.js", "Java", "Kotlin", "VBA"],
       },
       databases: {
-        category: "Bases de données",
-        note: "Conception de schémas et accès aux données.",
-        skills: ["SQL", "SQL Server", "Entity Framework Core", "Conception relationnelle"],
+        category: "Données et IA",
+        note: "Bases de données, calcul numérique et modèles d'IA.",
+        skills: ["SQL", "SQL Server", "Entity Framework Core", "Conception relationnelle", "NumPy", "Hugging Face Transformers"],
       },
       desktop: {
         category: "Apps bureau et jeux",
@@ -72,7 +72,7 @@ export const fr: Dictionary = {
       tools: {
         category: "Outils et DevOps",
         note: "Comment je développe, versionne et livre.",
-        skills: ["Git et GitHub", "Azure DevOps", "Azure", "Visual Studio", "VS Code", "PowerShell"],
+        skills: ["Git et GitHub", "Azure DevOps", "Jira", "Azure", "Visual Studio", "VS Code", "PowerShell"],
       },
       other: {
         category: "Autres forces",
@@ -563,6 +563,16 @@ export const fr: Dictionary = {
     touch: "Tactile",
     rotate: "Tournez votre téléphone à l'horizontale pour voir plus grand.",
     playAnyway: "Jouer quand même",
+  },
+
+  contactDock: {
+    button: "Me contacter",
+    title: "Parlons-en.",
+    lead: "Le courriel est le moyen le plus rapide de me joindre.",
+    copy: "Copier mon adresse courriel",
+    copied: "Adresse copiée",
+    write: "Écrire un courriel",
+    form: "Ou envoyez un message",
   },
 
   notFound: {

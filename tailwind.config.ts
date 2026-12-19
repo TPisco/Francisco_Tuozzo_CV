@@ -73,9 +73,15 @@ const config: Config = {
           from: { transform: "scaleX(0)" },
           to: { transform: "scaleX(1)" },
         },
+        // A small card opening from its button.
+        pop: {
+          from: { opacity: "0", transform: "translateY(6px) scale(0.97)" },
+          to: { opacity: "1", transform: "none" },
+        },
       },
       animation: {
         rise: "rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards",
+        pop: "pop 0.18s cubic-bezier(0.22, 1, 0.36, 1) both",
       },
     },
   },

@@ -51,18 +51,18 @@ export const es: Dictionary = {
     groups: {
       frontend: {
         category: "Frontend",
-        note: "Interfaces y aplicaciones de una sola página.",
-        skills: ["Angular", "TypeScript", "JavaScript", "HTML", "CSS"],
+        note: "Interfaces, aplicaciones de una sola página y 3D en el navegador.",
+        skills: ["Angular", "React", "TypeScript", "JavaScript", "three.js", "HTML", "CSS"],
       },
       backend: {
         category: "Backend",
         note: "Lógica de servidor y aplicaciones web MVC.",
-        skills: ["C#", "ASP.NET Core MVC", "Java", "Kotlin", "VBA"],
+        skills: ["C#", "ASP.NET Core MVC", "Python", "Node.js", "Java", "Kotlin", "VBA"],
       },
       databases: {
-        category: "Bases de datos",
-        note: "Diseño de esquemas y acceso a datos.",
-        skills: ["SQL", "SQL Server", "Entity Framework Core", "Diseño relacional"],
+        category: "Datos e IA",
+        note: "Bases de datos, cálculo numérico y modelos de IA.",
+        skills: ["SQL", "SQL Server", "Entity Framework Core", "Diseño relacional", "NumPy", "Hugging Face Transformers"],
       },
       desktop: {
         category: "Escritorio y juegos",
@@ -72,7 +72,7 @@ export const es: Dictionary = {
       tools: {
         category: "Herramientas y DevOps",
         note: "Cómo desarrollo, versiono y publico.",
-        skills: ["Git y GitHub", "Azure DevOps", "Azure", "Visual Studio", "VS Code", "PowerShell"],
+        skills: ["Git y GitHub", "Azure DevOps", "Jira", "Azure", "Visual Studio", "VS Code", "PowerShell"],
       },
       other: {
         category: "Otras fortalezas",
@@ -563,6 +563,16 @@ export const es: Dictionary = {
     touch: "Táctil",
     rotate: "Gira el teléfono en horizontal para verlo más grande.",
     playAnyway: "Jugar de todos modos",
+  },
+
+  contactDock: {
+    button: "Contáctame",
+    title: "Hablemos.",
+    lead: "El correo es la forma más rápida de contactarme.",
+    copy: "Copiar mi correo",
+    copied: "Correo copiado",
+    write: "Escribir un correo",
+    form: "O envía un mensaje",
   },
 
   notFound: {
